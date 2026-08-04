@@ -22,7 +22,7 @@ preditores_mod <- c(
   'temp_estrela_k_z', 
   'log_raio_estrela_sol_z',
   
-  'log_raio_planetario_terra_z:log_parametro_impacto_z',
+  'log_parametro_impacto_z:log_raio_planetario_terra_z',
   'log_periodo_orbital_dias_z:log_parametro_impacto_z',
   'log_periodo_orbital_dias_z:log_duracao_transito_hrs_z'
 )
@@ -137,7 +137,7 @@ plotar_diagnosticos_mcmc <- function(modelo, nome_modelo, preditores, N_por_cade
   print(p_acf)
 }
 
-calc_moda_continua <- function(x) {
+calcular_moda_continua <- function(x) {
   d <- density(x)
   d$x[which.max(d$y)]
 }

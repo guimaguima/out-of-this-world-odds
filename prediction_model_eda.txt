@@ -1,0 +1,883 @@
+> plotar_diagnosticos_mcmc(mod_t_original, "Modelo t_3(0, 2.5)", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo t_3(0, 2.5) ---
+> resumir_posteriori(mod_t_original, "Modelo t_3(0, 2.5)", preditores_mod)
+
+--- Sumário do Modelo: Modelo t_3(0, 2.5) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.243  0.045 -0.300 -0.243 -0.185
+log_periodo_orbital_dias_z                             0.440  0.051  0.376  0.440  0.506
+log_parametro_impacto_z                               -0.300  0.053 -0.367 -0.300 -0.233
+log_duracao_transito_hrs_z                            -0.033  0.044 -0.090 -0.034  0.023
+log_raio_planetario_terra_z                           -0.654  0.040 -0.705 -0.653 -0.603
+temp_estrela_k_z                                      -0.275  0.032 -0.315 -0.275 -0.234
+log_raio_estrela_sol_z                                -0.120  0.020 -0.146 -0.120 -0.094
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.594  0.049 -0.657 -0.593 -0.531
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.462  0.056  0.389  0.462  0.533
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.034 -0.395 -0.351 -0.307
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.000 1.000 10490
+log_periodo_orbital_dias_z                            0.001 1.002  6382
+log_parametro_impacto_z                               0.001 1.000  8857
+log_duracao_transito_hrs_z                            0.000 1.000  7970
+log_raio_planetario_terra_z                           0.000 1.000  6892
+temp_estrela_k_z                                      0.000 1.000  9361
+log_raio_estrela_sol_z                                0.000 1.000  8832
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.000  5446
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.001  6967
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  8800
+mean_PPD                                              0.000 1.000  8603
+log-posterior                                         0.040 1.001  3211
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo t_3(0, 2.5) ---
+           [,1]        [,2]
+[1,] -0.7194042 -0.52117171
+[2,] -0.4144251 -0.20643175
+[3,] -0.1632765  0.03194444
+[4,]  0.3537328  0.55105976
+
+--- Tabela de Odds Ratio: Modelo t_3(0, 2.5) ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5879          1.4217          1.7630
+2                             log_periodo_orbital_dias_z     1.5512          1.4016          1.7083
+3                             log_duracao_transito_hrs_z     0.9662          0.8875          1.0566
+4                                 log_raio_estrela_sol_z     0.8864          0.8504          0.9199
+5                                            (Intercept)     0.7830          0.7200          0.8563
+6                                       temp_estrela_k_z     0.7583          0.7147          0.8077
+7                                log_parametro_impacto_z     0.7433          0.6688          0.8230
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.6996          0.6607          0.7558
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5516          0.5017          0.6086
+10                           log_raio_planetario_terra_z     0.5226          0.4818          0.5631
+> avaliar_desempenho_classificacao(mod_t_original, "Modelo t_3(0, 2.5)", dados_treino, dados_teste)
+Error in avaliar_desempenho_classificacao(mod_t_original, "Modelo t_3(0, 2.5)",  : 
+  objeto 'calcular_moda_continua' não encontrado
+
+> calcular_moda_continua <- function(x) {
++   d <- density(x)
++   d$x[which.max(d$y)]
++ }
+> plotar_diagnosticos_mcmc(mod_t_original, "Modelo t_3(0, 2.5)", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo t_3(0, 2.5) ---
+> resumir_posteriori(mod_t_original, "Modelo t_3(0, 2.5)", preditores_mod)
+
+--- Sumário do Modelo: Modelo t_3(0, 2.5) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.243  0.045 -0.300 -0.243 -0.185
+log_periodo_orbital_dias_z                             0.440  0.051  0.376  0.440  0.506
+log_parametro_impacto_z                               -0.300  0.053 -0.367 -0.300 -0.233
+log_duracao_transito_hrs_z                            -0.033  0.044 -0.090 -0.034  0.023
+log_raio_planetario_terra_z                           -0.654  0.040 -0.705 -0.653 -0.603
+temp_estrela_k_z                                      -0.275  0.032 -0.315 -0.275 -0.234
+log_raio_estrela_sol_z                                -0.120  0.020 -0.146 -0.120 -0.094
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.594  0.049 -0.657 -0.593 -0.531
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.462  0.056  0.389  0.462  0.533
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.034 -0.395 -0.351 -0.307
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.000 1.000 10490
+log_periodo_orbital_dias_z                            0.001 1.002  6382
+log_parametro_impacto_z                               0.001 1.000  8857
+log_duracao_transito_hrs_z                            0.000 1.000  7970
+log_raio_planetario_terra_z                           0.000 1.000  6892
+temp_estrela_k_z                                      0.000 1.000  9361
+log_raio_estrela_sol_z                                0.000 1.000  8832
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.000  5446
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.001  6967
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  8800
+mean_PPD                                              0.000 1.000  8603
+log-posterior                                         0.040 1.001  3211
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo t_3(0, 2.5) ---
+           [,1]        [,2]
+[1,] -0.7194042 -0.52117171
+[2,] -0.4144251 -0.20643175
+[3,] -0.1632765  0.03194444
+[4,]  0.3537328  0.55105976
+
+--- Tabela de Odds Ratio: Modelo t_3(0, 2.5) ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5879          1.4217          1.7630
+2                             log_periodo_orbital_dias_z     1.5512          1.4016          1.7083
+3                             log_duracao_transito_hrs_z     0.9662          0.8875          1.0566
+4                                 log_raio_estrela_sol_z     0.8864          0.8504          0.9199
+5                                            (Intercept)     0.7830          0.7200          0.8563
+6                                       temp_estrela_k_z     0.7583          0.7147          0.8077
+7                                log_parametro_impacto_z     0.7433          0.6688          0.8230
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.6996          0.6607          0.7558
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5516          0.5017          0.6086
+10                           log_raio_planetario_terra_z     0.5226          0.4818          0.5631
+> avaliar_desempenho_classificacao(mod_t_original, "Modelo t_3(0, 2.5)", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo t_3(0, 2.5) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.3081    0.7966   0.7042        0.9128         0.6030   0.6684
+Accuracy...2 Mediana    0.3078    0.7967   0.7042        0.9128         0.6030   0.6684
+Accuracy...3    Moda    0.2964    0.7970   0.6999        0.9230         0.5917   0.6677
+> analisar_preditiva_zy(mod_t_original, "Modelo t_3(0, 2.5)", dados_teste)
+
+--- Z|Y preditiva: Modelo t_3(0, 2.5) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 698 
+Média: 697.6629 
+Limite Inferior (2.5%): 654 
+Limite Superior (97.5%): 741 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1408 
+Média: 1408.337 
+Limite Inferior (2.5%): 1365 
+Limite Superior (97.5%): 1452 
+> avaliar_lpd_teste(mod_t_original, "Modelo t_3(0, 2.5)", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo t_3(0, 2.5) ---
+LPD Total: -1016.997 
+(Valores mais altos / menos negativos são melhores)
+[1] -1016.997
+> 
+> plotar_diagnosticos_mcmc(mod_t_vaga, "Modelo t_3(0, 100)", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo t_3(0, 100) ---
+> resumir_posteriori(mod_t_vaga, "Modelo t_3(0, 100)", preditores_mod)
+
+--- Sumário do Modelo: Modelo t_3(0, 100) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.241  0.045 -0.298 -0.241 -0.182
+log_periodo_orbital_dias_z                             0.442  0.051  0.377  0.441  0.507
+log_parametro_impacto_z                               -0.299  0.053 -0.366 -0.299 -0.231
+log_duracao_transito_hrs_z                            -0.034  0.044 -0.091 -0.033  0.022
+log_raio_planetario_terra_z                           -0.659  0.040 -0.710 -0.658 -0.608
+temp_estrela_k_z                                      -0.274  0.032 -0.314 -0.274 -0.233
+log_raio_estrela_sol_z                                -0.121  0.020 -0.147 -0.121 -0.095
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.604  0.051 -0.669 -0.604 -0.540
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.463  0.055  0.392  0.463  0.535
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.033 -0.394 -0.351 -0.309
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.001 1.000  7487
+log_periodo_orbital_dias_z                            0.001 1.000  7311
+log_parametro_impacto_z                               0.001 1.000  8590
+log_duracao_transito_hrs_z                            0.000 1.000  8877
+log_raio_planetario_terra_z                           0.001 1.001  2687
+temp_estrela_k_z                                      0.000 1.000 11914
+log_raio_estrela_sol_z                                0.000 1.000  7038
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.004  1263
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000  6228
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  9901
+mean_PPD                                              0.000 1.000  6226
+log-posterior                                         0.042 1.001  2820
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo t_3(0, 100) ---
+           [,1]        [,2]
+[1,] -0.7256624 -0.53260480
+[2,] -0.4133740 -0.20511209
+[3,] -0.1637652  0.03062253
+[4,]  0.3550531  0.55116320
+
+--- Tabela de Odds Ratio: Modelo t_3(0, 100) ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5898          1.4232          1.7628
+2                             log_periodo_orbital_dias_z     1.5504          1.4141          1.7197
+3                             log_duracao_transito_hrs_z     0.9716          0.8835          1.0509
+4                                 log_raio_estrela_sol_z     0.8856          0.8519          0.9219
+5                                            (Intercept)     0.7853          0.7188          0.8580
+6                                       temp_estrela_k_z     0.7613          0.7152          0.8092
+7                                log_parametro_impacto_z     0.7405          0.6698          0.8248
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7017          0.6574          0.7498
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5487          0.4950          0.6024
+10                           log_raio_planetario_terra_z     0.5190          0.4778          0.5590
+> avaliar_desempenho_classificacao(mod_t_vaga, "Modelo t_3(0, 100)", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo t_3(0, 100) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.2965    0.7965   0.6990        0.9230         0.5903   0.6670
+Accuracy...2 Mediana    0.2961    0.7966   0.6990        0.9230         0.5903   0.6670
+Accuracy...3    Moda    0.3078    0.7966   0.7056        0.9142         0.6044   0.6699
+Mensagen de aviso:
+In UseMethod("depth") :
+  método não aplicável para 'depth' aplicado a um objeto de classe "NULL"
+> analisar_preditiva_zy(mod_t_vaga, "Modelo t_3(0, 100)", dados_teste)
+
+--- Z|Y preditiva: Modelo t_3(0, 100) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 698 
+Média: 697.7002 
+Limite Inferior (2.5%): 654 
+Limite Superior (97.5%): 743 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1408 
+Média: 1408.3 
+Limite Inferior (2.5%): 1363 
+Limite Superior (97.5%): 1452 
+> avaliar_lpd_teste(mod_t_vaga, "Modelo t_3(0, 100)", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo t_3(0, 100) ---
+LPD Total: -1016.847 
+(Valores mais altos / menos negativos são melhores)
+[1] -1016.847
+> 
+> plotar_diagnosticos_mcmc(mod_normal, "Modelo Normal", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Normal ---
+> resumir_posteriori(mod_normal, "Modelo Normal", preditores_mod)
+
+--- Sumário do Modelo: Modelo Normal ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.243  0.044 -0.300 -0.242 -0.186
+log_periodo_orbital_dias_z                             0.440  0.051  0.374  0.439  0.505
+log_parametro_impacto_z                               -0.301  0.054 -0.371 -0.301 -0.233
+log_duracao_transito_hrs_z                            -0.033  0.045 -0.090 -0.033  0.025
+log_raio_planetario_terra_z                           -0.653  0.038 -0.702 -0.652 -0.604
+temp_estrela_k_z                                      -0.275  0.032 -0.316 -0.275 -0.234
+log_raio_estrela_sol_z                                -0.119  0.020 -0.145 -0.119 -0.093
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.591  0.048 -0.653 -0.591 -0.530
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.462  0.056  0.391  0.461  0.534
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.034 -0.394 -0.350 -0.307
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.000 1.000 10097
+log_periodo_orbital_dias_z                            0.001 1.000  7295
+log_parametro_impacto_z                               0.001 1.000  8678
+log_duracao_transito_hrs_z                            0.001 1.000  7928
+log_raio_planetario_terra_z                           0.000 1.000  6908
+temp_estrela_k_z                                      0.000 1.000  9654
+log_raio_estrela_sol_z                                0.000 1.000  8117
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.001  5741
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000  7622
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  9881
+mean_PPD                                              0.000 1.000  8579
+log-posterior                                         0.037 1.000  3589
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Normal ---
+           [,1]        [,2]
+[1,] -0.7162818 -0.52077402
+[2,] -0.4157621 -0.20600939
+[3,] -0.1634912  0.03569434
+[4,]  0.3528126  0.55102441
+
+--- Tabela de Odds Ratio: Modelo Normal ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5798          1.4205
+2                             log_periodo_orbital_dias_z     1.5560          1.4063
+3                             log_duracao_transito_hrs_z     0.9552          0.8873
+4                                 log_raio_estrela_sol_z     0.8904          0.8530
+5                                            (Intercept)     0.7915          0.7166
+6                                       temp_estrela_k_z     0.7575          0.7113
+7                                log_parametro_impacto_z     0.7423          0.6682
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7036          0.6602
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5569          0.5052
+10                           log_raio_planetario_terra_z     0.5202          0.4840
+   HPD_Superior_OR
+1           1.7671
+2           1.7216
+3           1.0562
+4           0.9238
+5           0.8518
+6           0.8052
+7           0.8271
+8           0.7546
+9           0.6087
+10          0.5626
+> avaliar_desempenho_classificacao(mod_normal, "Modelo Normal", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo Normal ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.3085    0.7966   0.7042        0.9128         0.6030   0.6684
+Accuracy...2 Mediana    0.3085    0.7967   0.7037        0.9113         0.6030   0.6677
+Accuracy...3    Moda    0.2967    0.7970   0.7004        0.9186         0.5945   0.6670
+> analisar_preditiva_zy(mod_normal, "Modelo Normal", dados_teste)
+
+--- Z|Y preditiva: Modelo Normal ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 699 
+Média: 698.0526 
+Limite Inferior (2.5%): 655 
+Limite Superior (97.5%): 742 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1407 
+Média: 1407.947 
+Limite Inferior (2.5%): 1364 
+Limite Superior (97.5%): 1451 
+> avaliar_lpd_teste(mod_normal, "Modelo Normal", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo Normal ---
+LPD Total: -1017.069 
+(Valores mais altos / menos negativos são melhores)
+[1] -1017.07
+> 
+> plotar_diagnosticos_mcmc(mod_laplace, "Modelo Laplace", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Laplace ---
+> resumir_posteriori(mod_laplace, "Modelo Laplace", preditores_mod)
+
+--- Sumário do Modelo: Modelo Laplace ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.241  0.045 -0.299 -0.241 -0.183
+log_periodo_orbital_dias_z                             0.437  0.052  0.371  0.437  0.504
+log_parametro_impacto_z                               -0.297  0.054 -0.367 -0.297 -0.229
+log_duracao_transito_hrs_z                            -0.033  0.044 -0.089 -0.033  0.024
+log_raio_planetario_terra_z                           -0.653  0.039 -0.704 -0.653 -0.603
+temp_estrela_k_z                                      -0.274  0.031 -0.315 -0.274 -0.234
+log_raio_estrela_sol_z                                -0.120  0.020 -0.146 -0.119 -0.094
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.594  0.049 -0.659 -0.594 -0.531
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.459  0.056  0.387  0.459  0.530
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.034 -0.395 -0.350 -0.307
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.001 1.000 8025 
+log_periodo_orbital_dias_z                            0.001 1.000 7934 
+log_parametro_impacto_z                               0.001 1.000 8384 
+log_duracao_transito_hrs_z                            0.001 1.000 7256 
+log_raio_planetario_terra_z                           0.000 1.000 8512 
+temp_estrela_k_z                                      0.000 1.000 8196 
+log_raio_estrela_sol_z                                0.000 1.000 7680 
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.000 8283 
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000 7789 
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000 8324 
+mean_PPD                                              0.000 1.000 7803 
+log-posterior                                         0.107 1.005 1498 
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Laplace ---
+           [,1]        [,2]
+[1,] -0.7198500 -0.52217823
+[2,] -0.4149389 -0.20670253
+[3,] -0.1635476  0.03362444
+[4,]  0.3503290  0.54599614
+
+--- Tabela de Odds Ratio: Modelo Laplace ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5875          1.4274
+2                             log_periodo_orbital_dias_z     1.5492          1.3989
+3                             log_duracao_transito_hrs_z     0.9699          0.8848
+4                                 log_raio_estrela_sol_z     0.8880          0.8519
+5                                            (Intercept)     0.7887          0.7215
+6                                       temp_estrela_k_z     0.7633          0.7133
+7                                log_parametro_impacto_z     0.7474          0.6668
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7052          0.6577
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5560          0.5023
+10                           log_raio_planetario_terra_z     0.5210          0.4809
+   HPD_Superior_OR
+1           1.7724
+2           1.7140
+3           1.0523
+4           0.9221
+5           0.8598
+6           0.8052
+7           0.8259
+8           0.7518
+9           0.6092
+10          0.5607
+> avaliar_desempenho_classificacao(mod_laplace, "Modelo Laplace", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo Laplace ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.3076    0.7967   0.7032        0.9128         0.6016   0.6677
+Accuracy...2 Mediana    0.3074    0.7967   0.7032        0.9128         0.6016   0.6677
+Accuracy...3    Moda    0.3042    0.7963   0.7009        0.9142         0.5973   0.6663
+> analisar_preditiva_zy(mod_laplace, "Modelo Laplace", dados_teste)
+
+--- Z|Y preditiva: Modelo Laplace ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 700 
+Média: 697.5467 
+Limite Inferior (2.5%): 654 
+Limite Superior (97.5%): 742 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1406 
+Média: 1408.453 
+Limite Inferior (2.5%): 1364 
+Limite Superior (97.5%): 1452 
+> avaliar_lpd_teste(mod_laplace, "Modelo Laplace", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo Laplace ---
+LPD Total: -1016.949 
+(Valores mais altos / menos negativos são melhores)
+[1] -1016.949
+> 
+> plotar_diagnosticos_mcmc(mod_normal_rest, "Modelo Normal restritivo (0.5 VAR)", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Normal restritivo (0.5 VAR) ---
+> resumir_posteriori(mod_normal_rest, "Modelo Normal restritivo (0.5 VAR)", preditores_mod)
+
+--- Sumário do Modelo: Modelo Normal restritivo (0.5 VAR) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.271  0.045 -0.328 -0.271 -0.214
+log_periodo_orbital_dias_z                             0.406  0.049  0.343  0.406  0.469
+log_parametro_impacto_z                               -0.317  0.053 -0.386 -0.317 -0.249
+log_duracao_transito_hrs_z                            -0.021  0.045 -0.077 -0.021  0.037
+log_raio_planetario_terra_z                           -0.611  0.036 -0.658 -0.611 -0.565
+temp_estrela_k_z                                      -0.279  0.031 -0.318 -0.279 -0.240
+log_raio_estrela_sol_z                                -0.101  0.020 -0.127 -0.101 -0.076
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.436  0.040 -0.488 -0.436 -0.385
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.416  0.052  0.349  0.415  0.483
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.347  0.033 -0.390 -0.347 -0.304
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.000 1.000 10683
+log_periodo_orbital_dias_z                            0.001 1.000  8833
+log_parametro_impacto_z                               0.001 1.000  9884
+log_duracao_transito_hrs_z                            0.000 1.000  9067
+log_raio_planetario_terra_z                           0.000 1.000  7626
+temp_estrela_k_z                                      0.000 1.000  9287
+log_raio_estrela_sol_z                                0.000 1.000  8821
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.000 1.000  7561
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000  9012
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  9633
+mean_PPD                                              0.000 1.000  9228
+log-posterior                                         0.038 1.000  3398
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Normal restritivo (0.5 VAR) ---
+           [,1]        [,2]
+[1,] -0.6692817 -0.55088210
+[2,] -0.4978256 -0.21892449
+[3,] -0.1420372  0.04574519
+[4,]  0.3192849  0.50266258
+
+--- Tabela de Odds Ratio: Modelo Normal restritivo (0.5 VAR) ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5076          1.3676
+2                             log_periodo_orbital_dias_z     1.4974          1.3669
+3                             log_duracao_transito_hrs_z     0.9738          0.8970
+4                                 log_raio_estrela_sol_z     0.9039          0.8681
+5                                            (Intercept)     0.7654          0.6997
+6                                       temp_estrela_k_z     0.7559          0.7087
+7                                log_parametro_impacto_z     0.7283          0.6562
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7066          0.6603
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.6476          0.5972
+10                           log_raio_planetario_terra_z     0.5421          0.5074
+   HPD_Superior_OR
+1           1.6825
+2           1.6504
+3           1.0667
+4           0.9382
+5           0.8344
+6           0.7994
+7           0.8060
+8           0.7537
+9           0.6973
+10          0.5840
+> avaliar_desempenho_classificacao(mod_normal_rest, "Modelo Normal restritivo (0.5 VAR)", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo Normal restritivo (0.5 VAR) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.3044    0.7963   0.7037        0.9142         0.6016   0.6684
+Accuracy...2 Mediana    0.3040    0.7964   0.7042        0.9142         0.6023   0.6688
+Accuracy...3    Moda    0.3008    0.7969   0.7023        0.9172         0.5980   0.6681
+> analisar_preditiva_zy(mod_normal_rest, "Modelo Normal restritivo (0.5 VAR)", dados_teste)
+
+--- Z|Y preditiva: Modelo Normal restritivo (0.5 VAR) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 695 
+Média: 697.741 
+Limite Inferior (2.5%): 653 
+Limite Superior (97.5%): 743 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1411 
+Média: 1408.259 
+Limite Inferior (2.5%): 1363 
+Limite Superior (97.5%): 1453 
+> avaliar_lpd_teste(mod_normal_rest, "Modelo Normal restritivo (0.5 VAR)", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo Normal restritivo (0.5 VAR) ---
+LPD Total: -1020.351 
+(Valores mais altos / menos negativos são melhores)
+[1] -1020.351
+> 
+> plotar_diagnosticos_mcmc(mod_cauchy, "Modelo Cauchy", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Cauchy ---
+> resumir_posteriori(mod_cauchy, "Modelo Cauchy", preditores_mod)
+
+--- Sumário do Modelo: Modelo Cauchy ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.242  0.044 -0.299 -0.242 -0.186
+log_periodo_orbital_dias_z                             0.441  0.050  0.376  0.440  0.505
+log_parametro_impacto_z                               -0.300  0.053 -0.368 -0.301 -0.233
+log_duracao_transito_hrs_z                            -0.034  0.044 -0.091 -0.034  0.023
+log_raio_planetario_terra_z                           -0.654  0.039 -0.706 -0.653 -0.604
+temp_estrela_k_z                                      -0.274  0.031 -0.314 -0.273 -0.233
+log_raio_estrela_sol_z                                -0.120  0.020 -0.147 -0.120 -0.095
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.596  0.049 -0.660 -0.596 -0.532
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.462  0.055  0.392  0.461  0.534
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.350  0.034 -0.394 -0.350 -0.305
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.000 1.000 9432 
+log_periodo_orbital_dias_z                            0.001 1.000 6493 
+log_parametro_impacto_z                               0.001 1.000 8539 
+log_duracao_transito_hrs_z                            0.000 1.000 8408 
+log_raio_planetario_terra_z                           0.000 1.000 6974 
+temp_estrela_k_z                                      0.000 1.000 9737 
+log_raio_estrela_sol_z                                0.000 1.000 8681 
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.000 5306 
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000 6532 
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000 8885 
+mean_PPD                                              0.000 1.000 8217 
+log-posterior                                         0.038 1.001 3317 
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Cauchy ---
+           [,1]        [,2]
+[1,] -0.7205351 -0.52493023
+[2,] -0.4146748 -0.20600082
+[3,] -0.1633918  0.03235099
+[4,]  0.3547042  0.55049139
+
+--- Tabela de Odds Ratio: Modelo Cauchy ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5740          1.4284
+2                             log_periodo_orbital_dias_z     1.5511          1.4102
+3                             log_duracao_transito_hrs_z     0.9664          0.8895
+4                                 log_raio_estrela_sol_z     0.8889          0.8528
+5                                            (Intercept)     0.7828          0.7210
+6                                       temp_estrela_k_z     0.7633          0.7117
+7                                log_parametro_impacto_z     0.7360          0.6700
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7057          0.6592
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5514          0.5005
+10                           log_raio_planetario_terra_z     0.5208          0.4813
+   HPD_Superior_OR
+1           1.7672
+2           1.7204
+3           1.0586
+4           0.9236
+5           0.8552
+6           0.8063
+7           0.8261
+8           0.7524
+9           0.6072
+10          0.5604
+> avaliar_desempenho_classificacao(mod_cauchy, "Modelo Cauchy", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo Cauchy ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.2966    0.7966   0.6985        0.9215         0.5903   0.6663
+Accuracy...2 Mediana    0.2964    0.7966   0.6985        0.9215         0.5903   0.6663
+Accuracy...3    Moda    0.2945    0.7967   0.6990        0.9244         0.5896   0.6674
+> analisar_preditiva_zy(mod_cauchy, "Modelo Cauchy", dados_teste)
+
+--- Z|Y preditiva: Modelo Cauchy ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 694 
+Média: 697.766 
+Limite Inferior (2.5%): 653 
+Limite Superior (97.5%): 741 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1405 
+Média: 1408.234 
+Limite Inferior (2.5%): 1365 
+Limite Superior (97.5%): 1453 
+> avaliar_lpd_teste(mod_cauchy, "Modelo Cauchy", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo Cauchy ---
+LPD Total: -1016.977 
+(Valores mais altos / menos negativos são melhores)
+[1] -1016.977
+> 
+> plotar_diagnosticos_mcmc(mod_cauchy_vaga, "Modelo Cauchy Vago", preditores_mod)
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Cauchy Vago ---
+> resumir_posteriori(mod_cauchy_vaga, "Modelo Cauchy Vago", preditores_mod)
+
+--- Sumário do Modelo: Modelo Cauchy Vago ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ log_periodo_orbital_dias_z + log_parametro_impacto_z + 
+	   log_duracao_transito_hrs_z + log_raio_planetario_terra_z + 
+	   temp_estrela_k_z + log_raio_estrela_sol_z + log_raio_planetario_terra_z:log_parametro_impacto_z + 
+	   log_periodo_orbital_dias_z:log_parametro_impacto_z + log_periodo_orbital_dias_z:log_duracao_transito_hrs_z
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4910
+ predictors:   10
+
+Estimates:
+                                                        mean   sd     10%    50%    90% 
+(Intercept)                                           -0.241  0.046 -0.299 -0.242 -0.182
+log_periodo_orbital_dias_z                             0.441  0.051  0.375  0.440  0.508
+log_parametro_impacto_z                               -0.299  0.054 -0.367 -0.298 -0.230
+log_duracao_transito_hrs_z                            -0.033  0.045 -0.092 -0.034  0.025
+log_raio_planetario_terra_z                           -0.657  0.039 -0.708 -0.657 -0.607
+temp_estrela_k_z                                      -0.275  0.032 -0.315 -0.275 -0.234
+log_raio_estrela_sol_z                                -0.120  0.020 -0.146 -0.120 -0.095
+log_parametro_impacto_z:log_raio_planetario_terra_z   -0.601  0.049 -0.665 -0.601 -0.539
+log_periodo_orbital_dias_z:log_parametro_impacto_z     0.464  0.055  0.393  0.463  0.534
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z -0.351  0.034 -0.394 -0.351 -0.308
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.327  0.008 0.316 0.327 0.337
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                                                      mcse  Rhat  n_eff
+(Intercept)                                           0.001 1.000  6096
+log_periodo_orbital_dias_z                            0.001 1.000  6766
+log_parametro_impacto_z                               0.001 1.000  8548
+log_duracao_transito_hrs_z                            0.000 1.000  9478
+log_raio_planetario_terra_z                           0.001 1.001  2932
+temp_estrela_k_z                                      0.000 1.000 10872
+log_raio_estrela_sol_z                                0.000 1.000  6230
+log_parametro_impacto_z:log_raio_planetario_terra_z   0.001 1.001  1278
+log_periodo_orbital_dias_z:log_parametro_impacto_z    0.001 1.000  5938
+log_periodo_orbital_dias_z:log_duracao_transito_hrs_z 0.000 1.000  9622
+mean_PPD                                              0.000 1.000  6652
+log-posterior                                         0.041 1.001  3106
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Cauchy Vago ---
+           [,1]        [,2]
+[1,] -0.7234347 -0.52976681
+[2,] -0.4145062 -0.20362043
+[3,] -0.1639291  0.03420848
+[4,]  0.3539296  0.54998459
+
+--- Tabela de Odds Ratio: Modelo Cauchy Vago ---
+                                              Preditores Odds_Ratio HPD_Inferior_OR
+1     log_periodo_orbital_dias_z:log_parametro_impacto_z     1.5881          1.4279
+2                             log_periodo_orbital_dias_z     1.5469          1.4119
+3                             log_duracao_transito_hrs_z     0.9666          0.8822
+4                                 log_raio_estrela_sol_z     0.8859          0.8531
+5                                            (Intercept)     0.7856          0.7166
+6                                       temp_estrela_k_z     0.7591          0.7158
+7                                log_parametro_impacto_z     0.7334          0.6699
+8  log_periodo_orbital_dias_z:log_duracao_transito_hrs_z     0.7065          0.6601
+9    log_parametro_impacto_z:log_raio_planetario_terra_z     0.5480          0.4970
+10                           log_raio_planetario_terra_z     0.5183          0.4808
+   HPD_Superior_OR
+1           1.7767
+2           1.7236
+3           1.0524
+4           0.9236
+5           0.8567
+6           0.8119
+7           0.8278
+8           0.7524
+9           0.6022
+10          0.5613
+> avaliar_desempenho_classificacao(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_treino, dados_teste)
+
+--- Comparação de Desempenho no Teste: Modelo Cauchy Vago ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade Especificidade F1_Score
+Accuracy...1   Média    0.2962    0.7965   0.6985        0.9215         0.5903   0.6663
+Accuracy...2 Mediana    0.2959    0.7966   0.6985        0.9215         0.5903   0.6663
+Accuracy...3    Moda    0.3053    0.7968   0.7032        0.9128         0.6016   0.6677
+> analisar_preditiva_zy(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_teste)
+
+--- Z|Y preditiva: Modelo Cauchy Vago ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 698 
+Moda: 694 
+Média: 697.7069 
+Limite Inferior (2.5%): 653 
+Limite Superior (97.5%): 743 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1408 
+Moda: 1412 
+Média: 1408.293 
+Limite Inferior (2.5%): 1363 
+Limite Superior (97.5%): 1453 
+> avaliar_lpd_teste(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_teste)
+
+--- Log Predictive Density (LPD) no Teste: Modelo Cauchy Vago ---
+LPD Total: -1016.962 
+(Valores mais altos / menos negativos são melhores)
+[1] -1016.962
+> 

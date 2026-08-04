@@ -12,6 +12,8 @@ library(matrixStats)
 
 color_scheme_set("mix-blue-red")
 
+sink('prediction_model.txt')
+
 planetas_raw <- read_csv('data/cumulative.csv')
 
 preditores_mod <- c(
@@ -43,6 +45,14 @@ set.seed(42)
 split <- initial_split(planetas, prop = 0.70, strata = koi_disposition)
 dados_treino <- training(split)
 dados_teste  <- testing(split)
+
+# ZNORM
+receita_normalizacao <- recipe(koi_disposition ~ ., data = dados_treino) %>%
+  step_normalize(all_numeric_predictors()) %>%
+  prep()
+
+dados_treino <- bake(receita_normalizacao, new_data = NULL)
+dados_teste  <- bake(receita_normalizacao, new_data = dados_teste)
 
 f_modelo <- as.formula(paste("koi_disposition ~", paste(preditores_mod, collapse = " + ")))
 
@@ -312,3 +322,5 @@ resumir_posteriori(mod_cauchy_vaga, "Modelo Cauchy Vago", preditores_mod)
 avaliar_desempenho_classificacao(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_treino, dados_teste)
 analisar_preditiva_zy(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_teste)
 avaliar_lpd_teste(mod_cauchy_vaga, "Modelo Cauchy Vago", dados_teste)
+
+sink()

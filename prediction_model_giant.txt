@@ -1,0 +1,1007 @@
+indexing cumulative.csv [================================] 2.15GB/s, eta:  0s                                                                             
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo t_3(0, 2.5) ---
+
+--- Sumário do Modelo: Modelo t_3(0, 2.5) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean     sd       10%      50%      90%   
+(Intercept)                -16.541    1.570  -18.560  -16.486  -14.559
+periodo_orbital_dias        -1.789    0.104   -1.926   -1.787   -1.657
+parametro_impacto           -2.525    0.506   -3.176   -2.523   -1.887
+duracao_transito_hrs        -0.566    0.090   -0.682   -0.564   -0.451
+profundidade_transito_ppm   -6.668    1.290   -8.367   -6.603   -5.039
+raio_planetario_terra     -356.417   45.039 -413.856 -355.303 -299.524
+temp_equilibrio_k           -2.489    0.119   -2.641   -2.491   -2.338
+insolacao                   -1.440    2.764   -4.774   -0.936    1.468
+snr_modelo                   1.041    0.181    0.812    1.036    1.278
+num_planetas_sistema         0.311    0.045    0.254    0.311    0.369
+ascensao_reta               -0.399    0.045   -0.457   -0.399   -0.341
+declinacao                   0.304    0.043    0.249    0.304    0.359
+magnitude_kepler            -0.016    0.060   -0.092   -0.016    0.060
+temp_estrela_k              -0.057    0.064   -0.138   -0.057    0.023
+gravidade_estrela_log       -1.661    0.223   -1.950   -1.658   -1.375
+raio_estrela_sol            -5.444    1.166   -6.939   -5.413   -3.958
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.345
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.024 1.000 4373 
+periodo_orbital_dias      0.001 1.000 7310 
+parametro_impacto         0.006 1.000 7892 
+duracao_transito_hrs      0.001 1.000 9558 
+profundidade_transito_ppm 0.017 1.000 5606 
+raio_planetario_terra     0.674 1.000 4464 
+temp_equilibrio_k         0.002 1.000 5416 
+insolacao                 0.040 1.000 4863 
+snr_modelo                0.002 1.000 5312 
+num_planetas_sistema      0.000 1.000 9744 
+ascensao_reta             0.000 1.000 9723 
+declinacao                0.000 1.000 9063 
+magnitude_kepler          0.001 1.000 8427 
+temp_estrela_k            0.001 1.000 7586 
+gravidade_estrela_log     0.003 1.000 4403 
+raio_estrela_sol          0.017 1.000 4627 
+mean_PPD                  0.000 1.000 7240 
+log-posterior             0.045 1.000 3767 
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo t_3(0, 2.5) ---
+            [,1]        [,2]
+ [1,] -391.91065 -391.582504
+ [2,] -390.67183 -390.660807
+ [3,] -389.68729 -389.265365
+ [4,] -388.81052 -388.443510
+ [5,] -383.93636 -382.277224
+ [6,] -380.65878 -380.250098
+ [7,] -378.38698 -378.023383
+ [8,] -377.61760 -377.263300
+ [9,] -373.53980 -372.747207
+[10,] -372.12913 -370.558347
+[11,] -369.89842 -369.238726
+[12,] -367.80725 -367.098140
+[13,] -366.55243 -364.027991
+[14,] -363.14182 -362.787904
+[15,] -362.48868 -361.147025
+[16,] -359.93747 -359.435110
+[17,] -358.87590 -358.151395
+[18,] -357.06846 -355.913590
+[19,] -354.50688 -353.013539
+[20,] -352.23287 -350.905504
+[21,] -350.80695 -349.385744
+[22,] -349.16050 -348.599274
+[23,] -347.81111 -347.447924
+[24,] -346.39901 -345.960910
+[25,] -345.73364 -345.197033
+[26,] -344.75738 -344.483649
+[27,] -342.42057 -341.870045
+[28,] -341.75317 -341.033226
+[29,] -340.78711 -340.414597
+[30,] -339.96797 -338.145484
+[31,] -337.05377 -336.376297
+[32,] -336.23632 -335.758438
+[33,] -335.32638 -334.841048
+[34,] -333.62935 -333.311075
+[35,] -332.67634 -332.473484
+[36,] -327.04581 -325.510636
+[37,] -322.82175 -322.310237
+[38,] -321.71041 -321.292085
+[39,] -319.68803 -319.441041
+[40,] -316.73881 -316.477257
+[41,]  -10.53847    2.683385
+
+--- Tabela de Odds Ratio: Modelo t_3(0, 2.5) ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     2.8300          2.0138          4.0617
+2       num_planetas_sistema     1.3652          1.2482          1.4890
+3                 declinacao     1.3507          1.2427          1.4742
+4           magnitude_kepler     0.9832          0.8800          1.1090
+5             temp_estrela_k     0.9400          0.8321          1.0696
+6                  insolacao     0.6966          0.0009         10.9831
+7              ascensao_reta     0.6729          0.6150          0.7332
+8       duracao_transito_hrs     0.5740          0.4730          0.6748
+9      gravidade_estrela_log     0.1935          0.1250          0.2954
+10      periodo_orbital_dias     0.1676          0.1365          0.2059
+11         temp_equilibrio_k     0.0811          0.0653          0.1039
+12         parametro_impacto     0.0803          0.0298          0.2192
+13          raio_estrela_sol     0.0049          0.0004          0.0405
+14 profundidade_transito_ppm     0.0016          0.0001          0.0146
+15               (Intercept)     0.0000          0.0000          0.0000
+16     raio_planetario_terra     0.0000          0.0000          0.0000
+
+--- Comparação de Desempenho no Teste: Modelo t_3(0, 2.5) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3421    0.9232   0.8376        0.9067
+Accuracy...2 Mediana    0.3410    0.9232   0.8371        0.9067
+Accuracy...3    Moda    0.3393    0.9231   0.8371        0.9067
+             Especificidade F1_Score
+Accuracy...1         0.8027   0.7893
+Accuracy...2         0.8019   0.7888
+Accuracy...3         0.8019   0.7888
+
+--- Z|Y preditiva: Modelo t_3(0, 2.5) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 680 
+Moda: 680 
+Média: 679.6535 
+Limite Inferior (2.5%): 644 
+Limite Superior (97.5%): 716 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1364 
+Moda: 1364 
+Média: 1364.347 
+Limite Inferior (2.5%): 1328 
+Limite Superior (97.5%): 1400 
+
+--- Log Predictive Density (LPD) no Teste: Modelo t_3(0, 2.5) ---
+LPD Total: -673.1393 
+(Valores mais altos / menos negativos são melhores)
+[1] -673.1393
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo t_3(0, 100) ---
+
+--- Sumário do Modelo: Modelo t_3(0, 100) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean     sd       10%      50%      90%   
+(Intercept)                -17.535    1.614  -19.645  -17.499  -15.488
+periodo_orbital_dias        -1.770    0.109   -1.912   -1.766   -1.632
+parametro_impacto           -2.513    0.500   -3.157   -2.511   -1.872
+duracao_transito_hrs        -0.570    0.091   -0.689   -0.568   -0.454
+profundidade_transito_ppm   -7.255    1.380   -9.062   -7.208   -5.538
+raio_planetario_terra     -368.957   45.542 -427.979 -367.659 -311.290
+temp_equilibrio_k           -2.415    0.151   -2.605   -2.420   -2.217
+insolacao                   -9.236    7.961  -20.103   -7.892    0.101
+snr_modelo                   1.130    0.186    0.891    1.129    1.370
+num_planetas_sistema         0.309    0.045    0.252    0.309    0.366
+ascensao_reta               -0.400    0.045   -0.458   -0.400   -0.343
+declinacao                   0.303    0.044    0.247    0.303    0.359
+magnitude_kepler            -0.008    0.059   -0.083   -0.008    0.068
+temp_estrela_k              -0.070    0.065   -0.153   -0.070    0.013
+gravidade_estrela_log       -1.780    0.232   -2.078   -1.781   -1.483
+raio_estrela_sol            -6.094    1.235   -7.681   -6.069   -4.538
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.344
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.032 1.002  2553
+periodo_orbital_dias      0.001 1.000  5752
+parametro_impacto         0.008 1.001  3924
+duracao_transito_hrs      0.001 1.000  9027
+profundidade_transito_ppm 0.023 1.000  3465
+raio_planetario_terra     0.890 1.001  2621
+temp_equilibrio_k         0.003 1.001  3248
+insolacao                 0.171 1.003  2167
+snr_modelo                0.003 1.001  3589
+num_planetas_sistema      0.000 1.000  9965
+ascensao_reta             0.000 1.000  9346
+declinacao                0.000 1.000 10777
+magnitude_kepler          0.001 1.000  8845
+temp_estrela_k            0.001 1.001  7544
+gravidade_estrela_log     0.004 1.001  3334
+raio_estrela_sol          0.021 1.001  3312
+mean_PPD                  0.000 1.000  7901
+log-posterior             0.057 1.002  2338
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo t_3(0, 100) ---
+            [,1]        [,2]
+ [1,] -411.37698 -411.075802
+ [2,] -400.69624 -400.273333
+ [3,] -396.29517 -395.790852
+ [4,] -391.97636 -391.578726
+ [5,] -389.75412 -388.849509
+ [6,] -388.05993 -387.827610
+ [7,] -387.09583 -386.937867
+ [8,] -384.05891 -382.764935
+ [9,] -382.04467 -381.164476
+[10,] -380.34632 -376.802909
+[11,] -375.91046 -374.336998
+[12,] -370.99033 -370.226173
+[13,] -369.43433 -368.945179
+[14,] -368.25077 -367.076695
+[15,] -366.54138 -365.974355
+[16,] -365.83192 -364.909079
+[17,] -363.76082 -363.188274
+[18,] -362.59536 -356.582086
+[19,] -356.01177 -354.450504
+[20,] -353.19052 -352.548519
+[21,] -352.37692 -351.509787
+[22,] -350.90725 -350.415979
+[23,] -350.35395 -349.053252
+[24,] -348.50698 -347.648082
+[25,] -346.73149 -346.088065
+[26,] -345.24198 -344.294488
+[27,] -342.05234 -341.905252
+[28,] -340.55153 -339.527729
+[29,] -338.96959 -338.769239
+[30,] -337.60148 -336.699255
+[31,] -336.02644 -335.579400
+[32,] -333.26241 -332.480806
+[33,] -331.26487 -330.356546
+[34,] -329.17807 -328.862895
+[35,]  -26.51768  -26.095811
+[36,]  -24.51898  -24.067389
+[37,]  -23.67407  -23.269294
+[38,]  -22.94644    2.778764
+
+--- Tabela de Odds Ratio: Modelo t_3(0, 100) ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     3.1379          2.1567          4.4459
+2                 declinacao     1.3522          1.2384          1.4732
+3       num_planetas_sistema     1.3518          1.2488          1.4875
+4           magnitude_kepler     0.9844          0.8880          1.1172
+5             temp_estrela_k     0.9289          0.8214          1.0560
+6              ascensao_reta     0.6779          0.6121          0.7287
+7       duracao_transito_hrs     0.5711          0.4722          0.6717
+8       periodo_orbital_dias     0.1724          0.1372          0.2101
+9      gravidade_estrela_log     0.1620          0.1082          0.2644
+10         temp_equilibrio_k     0.0867          0.0664          0.1200
+11         parametro_impacto     0.0802          0.0298          0.2111
+12                 insolacao     0.0108          0.0000         16.9934
+13          raio_estrela_sol     0.0022          0.0002          0.0237
+14 profundidade_transito_ppm     0.0008          0.0000          0.0102
+15               (Intercept)     0.0000          0.0000          0.0000
+16     raio_planetario_terra     0.0000          0.0000          0.0000
+
+--- Comparação de Desempenho no Teste: Modelo t_3(0, 100) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3525    0.9235    0.839        0.9038
+Accuracy...2 Mediana    0.3522    0.9234    0.839        0.9038
+Accuracy...3    Moda    0.3494    0.9232    0.839        0.9038
+             Especificidade F1_Score
+Accuracy...1         0.8063   0.7903
+Accuracy...2         0.8063   0.7903
+Accuracy...3         0.8063   0.7903
+
+--- Z|Y preditiva: Modelo t_3(0, 100) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 680 
+Moda: 681 
+Média: 679.9265 
+Limite Inferior (2.5%): 644 
+Limite Superior (97.5%): 716 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1364 
+Moda: 1363 
+Média: 1364.073 
+Limite Inferior (2.5%): 1328 
+Limite Superior (97.5%): 1400 
+
+--- Log Predictive Density (LPD) no Teste: Modelo t_3(0, 100) ---
+LPD Total: -671.8425 
+(Valores mais altos / menos negativos são melhores)
+[1] -671.8425
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Normal ---
+
+--- Sumário do Modelo: Modelo Normal ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean    sd      10%     50%     90%  
+(Intercept)                -4.742   0.338  -5.183  -4.735  -4.313
+periodo_orbital_dias       -1.828   0.105  -1.961  -1.827  -1.694
+parametro_impacto          -5.300   0.408  -5.822  -5.298  -4.781
+duracao_transito_hrs       -0.561   0.085  -0.673  -0.559  -0.453
+profundidade_transito_ppm  -9.399   1.083 -10.800  -9.363  -8.043
+raio_planetario_terra      -2.963   2.423  -6.092  -2.933   0.186
+temp_equilibrio_k          -2.461   0.113  -2.605  -2.459  -2.316
+insolacao                  -0.876   1.908  -3.514  -0.704   1.486
+snr_modelo                  0.654   0.158   0.452   0.653   0.856
+num_planetas_sistema        0.343   0.044   0.288   0.343   0.401
+ascensao_reta              -0.417   0.044  -0.474  -0.417  -0.360
+declinacao                  0.313   0.041   0.260   0.313   0.366
+magnitude_kepler           -0.091   0.058  -0.166  -0.091  -0.017
+temp_estrela_k             -0.045   0.060  -0.123  -0.045   0.030
+gravidade_estrela_log      -1.385   0.190  -1.631  -1.383  -1.141
+raio_estrela_sol           -5.680   0.970  -6.933  -5.656  -4.452
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.345
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.006 1.001 3458 
+periodo_orbital_dias      0.001 1.000 6033 
+parametro_impacto         0.005 1.000 7286 
+duracao_transito_hrs      0.001 1.000 7610 
+profundidade_transito_ppm 0.019 1.000 3404 
+raio_planetario_terra     0.027 1.000 8201 
+temp_equilibrio_k         0.002 1.000 5416 
+insolacao                 0.027 1.000 5149 
+snr_modelo                0.002 1.000 4134 
+num_planetas_sistema      0.000 1.000 8748 
+ascensao_reta             0.000 1.000 8132 
+declinacao                0.000 1.000 8277 
+magnitude_kepler          0.001 1.000 7225 
+temp_estrela_k            0.001 1.000 6697 
+gravidade_estrela_log     0.003 1.000 3765 
+raio_estrela_sol          0.016 1.000 3852 
+mean_PPD                  0.000 1.000 7433 
+log-posterior             0.047 1.001 3620 
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Normal ---
+           [,1]       [,2]
+[1,] -10.346182 -10.279454
+[2,] -10.247417  -8.351835
+[3,]  -8.267804  -8.223829
+[4,]  -6.895082  -3.720023
+[5,]  -3.656083  -3.390135
+[6,]  -3.298234  -3.179097
+[7,]  -3.011362   1.152376
+
+--- Tabela de Odds Ratio: Modelo Normal ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     1.9178          1.4102          2.6166
+2       num_planetas_sistema     1.4121          1.2935          1.5395
+3                 declinacao     1.3635          1.2577          1.4822
+4             temp_estrela_k     0.9565          0.8449          1.0681
+5           magnitude_kepler     0.9100          0.8130          1.0207
+6              ascensao_reta     0.6575          0.6045          0.7179
+7       duracao_transito_hrs     0.5779          0.4818          0.6716
+8                  insolacao     0.4851          0.0111         11.0693
+9      gravidade_estrela_log     0.2580          0.1745          0.3659
+10      periodo_orbital_dias     0.1626          0.1306          0.1968
+11         temp_equilibrio_k     0.0859          0.0685          0.1062
+12     raio_planetario_terra     0.0530          0.0005          6.2152
+13               (Intercept)     0.0088          0.0044          0.0165
+14         parametro_impacto     0.0050          0.0022          0.0111
+15          raio_estrela_sol     0.0035          0.0006          0.0249
+16 profundidade_transito_ppm     0.0001          0.0000          0.0007
+
+--- Comparação de Desempenho no Teste: Modelo Normal ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3842    0.9169   0.8405        0.8644
+Accuracy...2 Mediana    0.3838    0.9168   0.8405        0.8644
+Accuracy...3    Moda    0.3845    0.9168   0.8410        0.8644
+             Especificidade F1_Score
+Accuracy...1         0.8284   0.7844
+Accuracy...2         0.8284   0.7844
+Accuracy...3         0.8292   0.7849
+
+--- Z|Y preditiva: Modelo Normal ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 677 
+Moda: 675 
+Média: 676.8771 
+Limite Inferior (2.5%): 640 
+Limite Superior (97.5%): 713 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1367 
+Moda: 1369 
+Média: 1367.123 
+Limite Inferior (2.5%): 1331 
+Limite Superior (97.5%): 1404 
+
+--- Log Predictive Density (LPD) no Teste: Modelo Normal ---
+LPD Total: -703.5881 
+(Valores mais altos / menos negativos são melhores)
+[1] -703.5881
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Laplace ---
+
+--- Sumário do Modelo: Modelo Laplace ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean    sd      10%     50%     90%  
+(Intercept)                -5.923   0.629  -6.750  -5.890  -5.141
+periodo_orbital_dias       -1.821   0.106  -1.958  -1.820  -1.686
+parametro_impacto          -5.041   0.470  -5.644  -5.044  -4.443
+duracao_transito_hrs       -0.561   0.087  -0.674  -0.558  -0.453
+profundidade_transito_ppm -10.690   1.386 -12.490 -10.651  -8.936
+raio_planetario_terra     -24.881  16.105 -46.813 -22.858  -5.538
+temp_equilibrio_k          -2.470   0.117  -2.620  -2.470  -2.321
+insolacao                  -1.101   2.501  -4.338  -0.539   1.519
+snr_modelo                  0.835   0.178   0.611   0.831   1.068
+num_planetas_sistema        0.338   0.045   0.281   0.337   0.396
+ascensao_reta              -0.414   0.044  -0.469  -0.414  -0.359
+declinacao                  0.314   0.042   0.259   0.314   0.368
+magnitude_kepler           -0.072   0.058  -0.149  -0.072   0.002
+temp_estrela_k             -0.054   0.061  -0.133  -0.054   0.024
+gravidade_estrela_log      -1.500   0.207  -1.766  -1.498  -1.238
+raio_estrela_sol           -6.170   1.087  -7.591  -6.138  -4.783
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.345
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.009 1.000  4508
+periodo_orbital_dias      0.001 1.000  7892
+parametro_impacto         0.006 1.000  6345
+duracao_transito_hrs      0.001 1.000  8080
+profundidade_transito_ppm 0.012 1.000 12743
+raio_planetario_terra     0.258 1.000  3901
+temp_equilibrio_k         0.001 1.000  8039
+insolacao                 0.028 1.000  7856
+snr_modelo                0.002 1.000  9147
+num_planetas_sistema      0.000 1.000  8263
+ascensao_reta             0.000 1.000  8472
+declinacao                0.000 1.000  8193
+magnitude_kepler          0.001 1.001  7497
+temp_estrela_k            0.001 1.000  7179
+gravidade_estrela_log     0.002 1.000  8990
+raio_estrela_sol          0.011 1.000  9480
+mean_PPD                  0.000 1.001  8141
+log-posterior             0.119 1.001  1722
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Laplace ---
+          [,1]     [,2]
+[1,] -13.81033 2.428964
+
+--- Tabela de Odds Ratio: Modelo Laplace ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     2.2753          1.6329          3.2919
+2       num_planetas_sistema     1.3945          1.2864          1.5355
+3                 declinacao     1.3655          1.2558          1.4814
+4                  insolacao     1.0014          0.0022         16.6276
+5             temp_estrela_k     0.9559          0.8396          1.0678
+6           magnitude_kepler     0.9306          0.8278          1.0411
+7              ascensao_reta     0.6588          0.6045          0.7188
+8       duracao_transito_hrs     0.5744          0.4820          0.6745
+9      gravidade_estrela_log     0.2244          0.1475          0.3330
+10      periodo_orbital_dias     0.1608          0.1323          0.1996
+11         temp_equilibrio_k     0.0850          0.0674          0.1067
+12         parametro_impacto     0.0063          0.0025          0.0157
+13               (Intercept)     0.0028          0.0008          0.0087
+14          raio_estrela_sol     0.0026          0.0002          0.0160
+15 profundidade_transito_ppm     0.0000          0.0000          0.0003
+16     raio_planetario_terra     0.0000          0.0000          4.5735
+
+--- Comparação de Desempenho no Teste: Modelo Laplace ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3352    0.9185   0.8312        0.8936
+Accuracy...2 Mediana    0.3346    0.9185   0.8312        0.8936
+Accuracy...3    Moda    0.3378    0.9184   0.8332        0.8936
+             Especificidade F1_Score
+Accuracy...1         0.7997   0.7804
+Accuracy...2         0.7997   0.7804
+Accuracy...3         0.8027   0.7824
+
+--- Z|Y preditiva: Modelo Laplace ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 677 
+Moda: 675 
+Média: 677.1035 
+Limite Inferior (2.5%): 642 
+Limite Superior (97.5%): 714 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1367 
+Moda: 1369 
+Média: 1366.897 
+Limite Inferior (2.5%): 1330 
+Limite Superior (97.5%): 1402 
+
+--- Log Predictive Density (LPD) no Teste: Modelo Laplace ---
+LPD Total: -696.4077 
+(Valores mais altos / menos negativos são melhores)
+[1] -696.4077
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Normal restritivo (0.5 VAR) ---
+
+--- Sumário do Modelo: Modelo Normal restritivo (0.5 VAR) ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean   sd     10%    50%    90% 
+(Intercept)               -2.466  0.112 -2.611 -2.464 -2.325
+periodo_orbital_dias      -1.655  0.095 -1.778 -1.654 -1.533
+parametro_impacto         -3.601  0.302 -3.990 -3.602 -3.217
+duracao_transito_hrs      -0.534  0.079 -0.636 -0.533 -0.434
+profundidade_transito_ppm -3.438  0.330 -3.873 -3.435 -3.013
+raio_planetario_terra     -0.227  0.498 -0.865 -0.230  0.420
+temp_equilibrio_k         -2.199  0.098 -2.324 -2.199 -2.073
+insolacao                 -0.074  0.478 -0.702 -0.064  0.555
+snr_modelo                -0.067  0.106 -0.203 -0.065  0.067
+num_planetas_sistema       0.360  0.043  0.305  0.360  0.415
+ascensao_reta             -0.393  0.041 -0.446 -0.393 -0.341
+declinacao                 0.296  0.040  0.245  0.296  0.347
+magnitude_kepler          -0.172  0.052 -0.240 -0.172 -0.106
+temp_estrela_k            -0.013  0.054 -0.082 -0.014  0.057
+gravidade_estrela_log     -0.557  0.107 -0.695 -0.558 -0.418
+raio_estrela_sol          -1.615  0.383 -2.108 -1.608 -1.127
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.326 0.336 0.345
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.001 1.000  6105
+periodo_orbital_dias      0.001 1.000  7671
+parametro_impacto         0.003 1.000  9761
+duracao_transito_hrs      0.001 1.000  9746
+profundidade_transito_ppm 0.004 1.000  6446
+raio_planetario_terra     0.005 1.000 11251
+temp_equilibrio_k         0.001 1.000  6693
+insolacao                 0.005 1.000  9777
+snr_modelo                0.001 1.000  8066
+num_planetas_sistema      0.000 1.000 11165
+ascensao_reta             0.000 1.000 10488
+declinacao                0.000 1.000 10654
+magnitude_kepler          0.001 1.000  9954
+temp_estrela_k            0.001 1.000  8920
+gravidade_estrela_log     0.001 1.000  6101
+raio_estrela_sol          0.005 1.000  6591
+mean_PPD                  0.000 1.000  8375
+log-posterior             0.050 1.001  3162
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Normal restritivo (0.5 VAR) ---
+           [,1]       [,2]
+[1,] -4.0193893 -3.0528564
+[2,] -2.3877985 -1.2025856
+[3,] -0.8743493  0.5008606
+
+--- Tabela de Odds Ratio: Modelo Normal restritivo (0.5 VAR) ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1       num_planetas_sistema     1.4295          1.3164          1.5566
+2                 declinacao     1.3527          1.2449          1.4599
+3             temp_estrela_k     0.9854          0.8880          1.0969
+4                  insolacao     0.9645          0.3688          2.2865
+5                 snr_modelo     0.9302          0.7594          1.1424
+6           magnitude_kepler     0.8401          0.7616          0.9347
+7      raio_planetario_terra     0.7765          0.3062          2.1154
+8              ascensao_reta     0.6759          0.6220          0.7298
+9       duracao_transito_hrs     0.5829          0.5042          0.6840
+10     gravidade_estrela_log     0.5659          0.4630          0.7028
+11          raio_estrela_sol     0.1984          0.0948          0.4253
+12      periodo_orbital_dias     0.1903          0.1566          0.2269
+13         temp_equilibrio_k     0.1089          0.0923          0.1355
+14               (Intercept)     0.0855          0.0676          0.1055
+15 profundidade_transito_ppm     0.0322          0.0168          0.0627
+16         parametro_impacto     0.0270          0.0147          0.0474
+
+--- Comparação de Desempenho no Teste: Modelo Normal restritivo (0.5 VAR) ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3908    0.9079   0.8322        0.8499
+Accuracy...2 Mediana    0.3888    0.9079   0.8322        0.8499
+Accuracy...3    Moda    0.3927    0.9079   0.8327        0.8499
+             Especificidade F1_Score
+Accuracy...1         0.8233   0.7727
+Accuracy...2         0.8233   0.7727
+Accuracy...3         0.8240   0.7732
+
+--- Z|Y preditiva: Modelo Normal restritivo (0.5 VAR) ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 676 
+Moda: 672 
+Média: 676.4649 
+Limite Inferior (2.5%): 638 
+Limite Superior (97.5%): 716 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1368 
+Moda: 1372 
+Média: 1367.535 
+Limite Inferior (2.5%): 1328 
+Limite Superior (97.5%): 1406 
+
+--- Log Predictive Density (LPD) no Teste: Modelo Normal restritivo (0.5 VAR) ---
+LPD Total: -746.8172 
+(Valores mais altos / menos negativos são melhores)
+[1] -746.8172
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Cauchy ---
+
+--- Sumário do Modelo: Modelo Cauchy ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean     sd       10%      50%      90%   
+(Intercept)                -17.290    1.627  -19.415  -17.224  -15.275
+periodo_orbital_dias        -1.786    0.105   -1.923   -1.785   -1.653
+parametro_impacto           -2.425    0.518   -3.093   -2.427   -1.771
+duracao_transito_hrs        -0.567    0.090   -0.684   -0.565   -0.454
+profundidade_transito_ppm   -6.754    1.315   -8.473   -6.673   -5.122
+raio_planetario_terra     -375.537   46.923 -436.792 -373.786 -317.048
+temp_equilibrio_k           -2.490    0.124   -2.647   -2.491   -2.332
+insolacao                   -2.053    3.756   -6.771   -1.090    1.410
+snr_modelo                   1.085    0.179    0.857    1.082    1.318
+num_planetas_sistema         0.309    0.046    0.251    0.308    0.369
+ascensao_reta               -0.399    0.045   -0.457   -0.399   -0.341
+declinacao                   0.303    0.044    0.247    0.303    0.359
+magnitude_kepler            -0.011    0.059   -0.086   -0.011    0.064
+temp_estrela_k              -0.059    0.064   -0.143   -0.059    0.023
+gravidade_estrela_log       -1.691    0.226   -1.983   -1.690   -1.402
+raio_estrela_sol            -5.551    1.200   -7.114   -5.528   -4.018
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.344
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.026 1.000  4002
+periodo_orbital_dias      0.001 1.000  6173
+parametro_impacto         0.006 1.000  6964
+duracao_transito_hrs      0.001 1.000  8656
+profundidade_transito_ppm 0.017 1.000  5730
+raio_planetario_terra     0.738 1.000  4043
+temp_equilibrio_k         0.002 1.000  5775
+insolacao                 0.052 1.000  5158
+snr_modelo                0.003 1.001  4946
+num_planetas_sistema      0.000 1.000  9835
+ascensao_reta             0.000 1.000  9172
+declinacao                0.000 1.000 10329
+magnitude_kepler          0.001 1.000  8464
+temp_estrela_k            0.001 1.000  6999
+gravidade_estrela_log     0.003 1.000  4303
+raio_estrela_sol          0.018 1.000  4670
+mean_PPD                  0.000 1.000  8027
+log-posterior             0.048 1.001  3405
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Cauchy ---
+            [,1]        [,2]
+ [1,] -414.16612 -413.832545
+ [2,] -411.67211 -411.050281
+ [3,] -407.32104 -407.316277
+ [4,] -403.51056 -402.702666
+ [5,] -396.81346 -394.597529
+ [6,] -393.72397 -392.957647
+ [7,] -392.48819 -391.693206
+ [8,] -391.31692 -390.767990
+ [9,] -389.75155 -389.151864
+[10,] -388.23424 -387.753864
+[11,] -387.34541 -386.123656
+[12,] -383.76142 -382.772073
+[13,] -380.12733 -379.101600
+[14,] -378.88418 -378.244222
+[15,] -377.93334 -377.449271
+[16,] -377.07529 -376.357378
+[17,] -374.67951 -373.352499
+[18,] -373.22424 -372.127733
+[19,] -371.74398 -369.880860
+[20,] -369.45341 -368.137765
+[21,] -367.42543 -367.053379
+[22,] -365.76772 -365.212267
+[23,] -363.33113 -363.013153
+[24,] -362.16320 -360.971373
+[25,] -360.63102 -360.110807
+[26,] -359.78433 -359.216060
+[27,] -358.75117 -357.628330
+[28,] -355.76736 -354.592324
+[29,] -354.03063 -353.591428
+[30,] -352.89897 -352.073637
+[31,] -350.12242 -348.223734
+[32,] -348.14199 -347.220113
+[33,] -345.66982 -343.445069
+[34,] -341.56076 -341.224449
+[35,] -340.56366 -340.265558
+[36,] -338.88878 -338.542583
+[37,] -337.54664 -336.834482
+[38,] -335.60952 -335.224705
+[39,] -331.17914 -331.178200
+[40,] -330.63087 -329.774289
+[41,] -329.07902 -329.048678
+[42,] -314.60872 -314.531333
+[43,]  -11.36729    2.868357
+
+--- Tabela de Odds Ratio: Modelo Cauchy ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     2.9675          2.0689          4.1637
+2       num_planetas_sistema     1.3585          1.2485          1.4945
+3                 declinacao     1.3500          1.2482          1.4813
+4           magnitude_kepler     0.9946          0.8788          1.1088
+5                  insolacao     0.9671          0.0000          0.0001
+6                  insolacao     0.9671          0.0001         18.3694
+7             temp_estrela_k     0.9419          0.8317          1.0704
+8              ascensao_reta     0.6667          0.6164          0.7347
+9       duracao_transito_hrs     0.5700          0.4787          0.6767
+10     gravidade_estrela_log     0.1795          0.1190          0.2875
+11      periodo_orbital_dias     0.1662          0.1370          0.2055
+12         parametro_impacto     0.0834          0.0320          0.2477
+13         temp_equilibrio_k     0.0829          0.0651          0.1053
+14          raio_estrela_sol     0.0042          0.0003          0.0367
+15 profundidade_transito_ppm     0.0015          0.0001          0.0152
+16               (Intercept)     0.0000          0.0000          0.0000
+17     raio_planetario_terra     0.0000          0.0000          0.0000
+
+--- Comparação de Desempenho no Teste: Modelo Cauchy ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3509    0.9234   0.8400        0.9038
+Accuracy...2 Mediana    0.3503    0.9233   0.8405        0.9038
+Accuracy...3    Moda    0.3435    0.9231   0.8376        0.9052
+             Especificidade F1_Score
+Accuracy...1         0.8078   0.7913
+Accuracy...2         0.8085   0.7918
+Accuracy...3         0.8034   0.7891
+
+--- Z|Y preditiva: Modelo Cauchy ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 679 
+Moda: 677 
+Média: 679.3936 
+Limite Inferior (2.5%): 644 
+Limite Superior (97.5%): 715 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1365 
+Moda: 1367 
+Média: 1364.606 
+Limite Inferior (2.5%): 1329 
+Limite Superior (97.5%): 1400 
+
+--- Log Predictive Density (LPD) no Teste: Modelo Cauchy ---
+LPD Total: -672.3674 
+(Valores mais altos / menos negativos são melhores)
+[1] -672.3674
+
+--- Gerando Gráficos de Diagnóstico MCMC: Modelo Cauchy Vago ---
+
+--- Sumário do Modelo: Modelo Cauchy Vago ---
+
+Model Info:
+ function:     stan_glm
+ family:       binomial [logit]
+ formula:      koi_disposition ~ periodo_orbital_dias + parametro_impacto + 
+	   duracao_transito_hrs + profundidade_transito_ppm + raio_planetario_terra + 
+	   temp_equilibrio_k + insolacao + snr_modelo + num_planetas_sistema + 
+	   ascensao_reta + declinacao + magnitude_kepler + temp_estrela_k + 
+	   gravidade_estrela_log + raio_estrela_sol
+ algorithm:    sampling
+ sample:       8000 (posterior sample size)
+ priors:       see help('prior_summary')
+ observations: 4765
+ predictors:   16
+
+Estimates:
+                            mean     sd       10%      50%      90%   
+(Intercept)                -17.827    1.597  -19.850  -17.802  -15.807
+periodo_orbital_dias        -1.771    0.108   -1.910   -1.768   -1.635
+parametro_impacto           -2.489    0.509   -3.140   -2.479   -1.840
+duracao_transito_hrs        -0.570    0.088   -0.682   -0.570   -0.460
+profundidade_transito_ppm   -7.190    1.389   -9.013   -7.105   -5.456
+raio_planetario_terra     -377.774   45.448 -434.866 -376.207 -319.486
+temp_equilibrio_k           -2.419    0.150   -2.609   -2.425   -2.225
+insolacao                   -9.141    7.881  -20.165   -7.816    0.057
+snr_modelo                   1.138    0.185    0.904    1.137    1.378
+num_planetas_sistema         0.308    0.046    0.250    0.308    0.367
+ascensao_reta               -0.401    0.045   -0.459   -0.401   -0.343
+declinacao                   0.304    0.044    0.249    0.304    0.359
+magnitude_kepler            -0.007    0.059   -0.082   -0.007    0.068
+temp_estrela_k              -0.071    0.065   -0.154   -0.071    0.012
+gravidade_estrela_log       -1.776    0.228   -2.066   -1.772   -1.481
+raio_estrela_sol            -6.020    1.213   -7.593   -6.013   -4.458
+
+Fit Diagnostics:
+           mean   sd    10%   50%   90%
+mean_PPD 0.336  0.007 0.327 0.336 0.345
+
+The mean_ppd is the sample average posterior predictive distribution of the outcome variable (for details see help('summary.stanreg')).
+
+MCMC diagnostics
+                          mcse  Rhat  n_eff
+(Intercept)               0.033 1.001  2344
+periodo_orbital_dias      0.001 1.000  6274
+parametro_impacto         0.008 1.000  4244
+duracao_transito_hrs      0.001 1.000  8062
+profundidade_transito_ppm 0.024 1.000  3325
+raio_planetario_terra     0.938 1.001  2348
+temp_equilibrio_k         0.003 1.000  3571
+insolacao                 0.165 1.000  2290
+snr_modelo                0.003 1.000  4105
+num_planetas_sistema      0.000 1.000  9820
+ascensao_reta             0.000 1.000 10346
+declinacao                0.000 1.000  9903
+magnitude_kepler          0.001 1.000  8851
+temp_estrela_k            0.001 1.000  7768
+gravidade_estrela_log     0.004 1.000  3484
+raio_estrela_sol          0.021 1.000  3421
+mean_PPD                  0.000 1.000  8045
+log-posterior             0.056 1.001  2570
+
+For each parameter, mcse is Monte Carlo standard error, n_eff is a crude measure of effective sample size, and Rhat is the potential scale reduction factor on split chains (at convergence Rhat=1).
+
+--- Intervalos HPD (95%): Modelo Cauchy Vago ---
+            [,1]        [,2]
+ [1,] -413.17173 -413.142028
+ [2,] -409.97496 -409.555718
+ [3,] -409.01234 -408.705790
+ [4,] -408.02324 -407.913808
+ [5,] -405.74739 -405.534616
+ [6,] -404.96619 -404.458410
+ [7,] -402.28835 -400.824988
+ [8,] -399.69193 -398.969347
+ [9,] -398.37791 -397.856771
+[10,] -394.13904 -393.433722
+[11,] -392.44629 -391.827206
+[12,] -390.35582 -389.545738
+[13,] -389.46949 -388.915167
+[14,] -387.08138 -386.511971
+[15,] -383.76736 -383.610723
+[16,] -382.76731 -382.454474
+[17,] -381.86919 -381.642039
+[18,] -381.13099 -380.233664
+[19,] -379.73096 -378.808810
+[20,] -378.11559 -377.419051
+[21,] -377.28499 -375.515858
+[22,] -374.53158 -372.499984
+[23,] -372.47601 -371.211027
+[24,] -369.87139 -364.177176
+[25,] -363.66559 -363.099090
+[26,] -363.07189 -361.854748
+[27,] -361.09743 -360.428956
+[28,] -360.27345 -359.638480
+[29,] -359.56287 -358.041095
+[30,] -357.58211 -355.162481
+[31,] -354.62719 -354.255725
+[32,] -353.29264 -352.865760
+[33,] -351.64059 -350.904550
+[34,] -349.00748 -348.738086
+[35,] -348.04316 -347.797419
+[36,] -346.38355 -345.566476
+[37,] -345.19074 -345.039585
+[38,] -342.02695 -341.832528
+[39,]  -25.93667  -25.473884
+[40,]  -24.49834    2.700912
+
+--- Tabela de Odds Ratio: Modelo Cauchy Vago ---
+                  Preditores Odds_Ratio HPD_Inferior_OR HPD_Superior_OR
+1                 snr_modelo     3.1539          2.1951          4.5060
+2                 declinacao     1.3709          1.2414          1.4744
+3       num_planetas_sistema     1.3631          1.2432          1.4847
+4           magnitude_kepler     1.0036          0.8806          1.1114
+5             temp_estrela_k     0.9299          0.8246          1.0655
+6              ascensao_reta     0.6689          0.6159          0.7321
+7       duracao_transito_hrs     0.5599          0.4735          0.6669
+8      gravidade_estrela_log     0.1738          0.1092          0.2699
+9       periodo_orbital_dias     0.1731          0.1371          0.2091
+10         parametro_impacto     0.0879          0.0301          0.2248
+11         temp_equilibrio_k     0.0856          0.0671          0.1211
+12                 insolacao     0.0194          0.0000         13.8151
+13          raio_estrela_sol     0.0024          0.0002          0.0273
+14 profundidade_transito_ppm     0.0011          0.0000          0.0104
+15               (Intercept)     0.0000          0.0000          0.0000
+16     raio_planetario_terra     0.0000          0.0000          0.0000
+
+--- Comparação de Desempenho no Teste: Modelo Cauchy Vago ---
+              Metodo Threshold AUC_Teste Acuracia Sensibilidade
+Accuracy...1   Média    0.3521    0.9235   0.8395        0.9052
+Accuracy...2 Mediana    0.3507    0.9234   0.8390        0.9052
+Accuracy...3    Moda    0.3499    0.9234   0.8395        0.9038
+             Especificidade F1_Score
+Accuracy...1         0.8063   0.7911
+Accuracy...2         0.8056   0.7906
+Accuracy...3         0.8071   0.7908
+
+--- Z|Y preditiva: Modelo Cauchy Vago ---
+
+--- Classe 1 (CONFIRMED) ---
+Ponto Preto (Mediana): 680 
+Moda: 677 
+Média: 680.1859 
+Limite Inferior (2.5%): 645 
+Limite Superior (97.5%): 716 
+
+--- Classe 0 (FALSE POSITIVE) ---
+Ponto Preto (Mediana): 1364 
+Moda: 1367 
+Média: 1363.814 
+Limite Inferior (2.5%): 1328 
+Limite Superior (97.5%): 1399 
+
+--- Log Predictive Density (LPD) no Teste: Modelo Cauchy Vago ---
+LPD Total: -671.7014 
+(Valores mais altos / menos negativos são melhores)
+[1] -671.7014
