@@ -29,11 +29,16 @@ The GPL-3.0 license of this repository applies to the source code, not to the th
 The Bayesian logistic regression model is defined as
 
 $$
-Y_i \mid \boldsymbol{x}_i,\boldsymbol{\beta} \sim \operatorname{Bernoulli}(p_i), \qquad
-\operatorname{logit}(p_i) = \beta_0 + \boldsymbol{x}_i^\top\boldsymbol{\beta}.
+Y_i \mid \mathbf{x}_i,\boldsymbol{\beta}
+\sim \mathrm{Bernoulli}(p_i)
 $$
 
-Here, $Y_i=1$ denotes a confirmed exoplanet and $Y_i=0$ a false positive. Four model specifications are evaluated:
+$$
+\mathrm{logit}(p_i) =
+\beta_0 + \mathbf{x}_i^\top\boldsymbol{\beta}
+$$
+
+Here, $Y_i = 1$ denotes a confirmed exoplanet and $Y_i = 0$ a false positive.Four model specifications are evaluated:
 
 | Model | Specification |
 | --- | --- |
