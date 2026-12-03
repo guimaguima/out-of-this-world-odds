@@ -7,7 +7,7 @@ library(skimr)
 library(broom)
 library(patchwork)
 
-sink('eda.txt')
+sink('outputs/eda.txt')
 
 kepler_data <- read_csv("data/cumulative.csv")
 
@@ -27,7 +27,7 @@ kepler_clean <- kepler_data %>%
 
 print(skim(kepler_clean))
 
-cat("\n--- Features Transformadas ---\n")
+cat("\n--- Transformed Features ---\n")
 
 kepler_scaled <- kepler_clean %>%
   mutate(
@@ -53,15 +53,15 @@ kepler_scaled <- kepler_clean %>%
 
 print(skim(kepler_scaled))
 
-# Análise Multivariada de Colinearidade (VIF)
-cat("\n--- Colinearidade (VIF) ---\n")
+# Multivariate Collinearity Analysis (VIF)
+cat("\n--- Collinearity (VIF) ---\n")
 
 glm_dummy <- glm(koi_disposition ~ ., data = kepler_scaled, family = binomial())
 vif_values <- car::vif(glm_dummy)
 print(vif_values)
 
 
-cat("\n--- Remover koi_teq ---\n")
+cat("\n--- Remove koi_teq ---\n")
 kepler_scaled_small <- kepler_scaled %>%
   select(
     koi_disposition,
@@ -76,16 +76,16 @@ kepler_scaled_small <- kepler_scaled %>%
     koi_steff_z, 
     koi_slogg_z
     
-    # Remover koi_teq "temperatura de equilíbrio do planeta" (653 VIF)
-    # É proporcional e deve ser calculado 
-    # usando koi_steff "temperatura da estrela", koi_srad "raio da estrela" e talvez outras variáveis
+    # Remove koi_teq "planet equilibrium temperature" (653 VIF)
+    # It is proportional and should be calculated 
+    # using koi_steff "stellar temperature", koi_srad "stellar radius" and possibly other variables
   )
 
 glm_dummy <- glm(koi_disposition ~ ., data = kepler_scaled_small, family = binomial())
 vif_values <- car::vif(glm_dummy)
 print(vif_values)
 
-cat("\n--- Remover koi_insol ---\n")
+cat("\n--- Remove koi_insol ---\n")
 kepler_scaled_small <- kepler_scaled %>%
   select(
     koi_disposition,
@@ -100,16 +100,16 @@ kepler_scaled_small <- kepler_scaled %>%
     koi_steff_z, 
     koi_slogg_z
     
-    # Remover koi_insol "fluxo de insolação" (69 VIF)
-    # É proporcional e deve ser calculado 
-    # usando koi_steff "temperatura da estrela", koi_srad "raio da estrela" e talvez outras variáveis
+    # Remove koi_insol "insolation flux" (69 VIF)
+    # It is proportional and should be calculated 
+    # using koi_steff "stellar temperature", koi_srad "stellar radius" and possibly other variables
   )
 
 glm_dummy <- glm(koi_disposition ~ ., data = kepler_scaled_small, family = binomial())
 vif_values <- car::vif(glm_dummy)
 print(vif_values)
 
-cat("\n--- Remover koi_depth ---\n")
+cat("\n--- Remove koi_depth ---\n")
 kepler_scaled_small <- kepler_scaled %>%
   select(
     koi_disposition,
@@ -124,16 +124,16 @@ kepler_scaled_small <- kepler_scaled %>%
     koi_steff_z, 
     koi_slogg_z
     
-    # Remover koi_depth "profundidade da curva de luz" (69 VIF)
-    # É proporcional e deve ser calculado 
-    # usando koi_prad "Raio do Planeta" e koi_srad "Raio da Estrela" e talvez outras variáveis
+    # Remove koi_depth "light curve depth" (69 VIF)
+    # It is proportional and should be calculated 
+    # using koi_prad "Planet Radius" and koi_srad "Stellar Radius" and possibly other variables
   )
 
 glm_dummy <- glm(koi_disposition ~ ., data = kepler_scaled_small, family = binomial())
 vif_values <- car::vif(glm_dummy)
 print(vif_values)
 
-cat("\n--- Remover koi_slogg ---\n")
+cat("\n--- Remove koi_slogg ---\n")
 kepler_scaled_small <- kepler_scaled %>%
   select(
     koi_disposition,
@@ -148,8 +148,8 @@ kepler_scaled_small <- kepler_scaled %>%
     koi_steff_z, 
     # koi_slogg_z
     
-    # Remover koi_slogg "Gravidade da Estrela" (34 VIF)
-    # É proporcional a koi_srad "Raio da Estrela" e koi_steff "Temperatura da Estrela"
+    # Remove koi_slogg "Stellar Gravity" (34 VIF)
+    # It is proportional to koi_srad "Stellar Radius" and koi_steff "Stellar Temperature"
   )
 
 glm_dummy <- glm(koi_disposition ~ ., data = kepler_scaled_small, family = binomial())
@@ -165,18 +165,18 @@ features <- c(
   "koi_steff_z"
 )
 
-formula_todas_interacoes <- as.formula(
+all_interactions_formula <- as.formula(
   paste("koi_disposition ~ (", paste(features, collapse = " + "), ")^2")
 )
 
-glm_triagem <- glm(
-  formula_todas_interacoes, 
+screening_glm <- glm(
+  all_interactions_formula, 
   data = kepler_scaled_small, 
   family = binomial(link = "logit")
 )
 
 
-interacoes_ranking <- tidy(glm_triagem) %>%
+interaction_ranking <- tidy(screening_glm) %>%
   filter(str_detect(term, ":")) %>%
   arrange(p.value) %>%
   mutate(
@@ -184,14 +184,14 @@ interacoes_ranking <- tidy(glm_triagem) %>%
     effect_size = abs(estimate)
   )
 
-cat("\n--- RANKING DAS INTERAÇÕES (Do maior poder explicativo para o menor) ---\n")
-print(interacoes_ranking, n = 15)
+cat("\n--- INTERACTION RANKING (from highest to lowest explanatory power) ---\n")
+print(interaction_ranking, n = 15)
 
-pares_possiveis <- combn(features, 2, simplify = FALSE)
+possible_pairs <- combn(features, 2, simplify = FALSE)
 
-criar_grafico_interacao <- function(par_vars) {
-  var1 <- par_vars[1]
-  var2 <- par_vars[2]
+create_interaction_plot <- function(variable_pair) {
+  var1 <- variable_pair[1]
+  var2 <- variable_pair[2]
   
   ggplot(kepler_scaled_small, aes(x = .data[[var1]], y = .data[[var2]], color = koi_disposition)) +
     geom_point(alpha = 0.15, size = 0.8) +
@@ -206,35 +206,35 @@ criar_grafico_interacao <- function(par_vars) {
     theme(
       plot.subtitle = element_text(size = 9, face = "bold"),
       axis.title = element_text(size = 8),
-      legend.position = "none" # Remove a legenda de todos para não poluir
+      legend.position = "none" # Remove legends to reduce clutter
     )
 }
 
-lista_graficos <- map(pares_possiveis, criar_grafico_interacao)
+plot_list <- map(possible_pairs, create_interaction_plot)
 
-painel_amostra <- wrap_plots(lista_graficos[1:6], ncol = 3) + 
+sample_panel <- wrap_plots(plot_list[1:6], ncol = 3) + 
   plot_annotation(
-    title = "Matriz de Interação (Amostra de 6 pares)",
+    title = "Interaction Matrix (First 6 Pairs)",
     theme = theme(plot.title = element_text(size = 14, face = "bold"))
   )
 
-print(painel_amostra)
+print(sample_panel)
 
-painel_amostra <- wrap_plots(lista_graficos[7:15], ncol = 3) + 
+sample_panel <- wrap_plots(plot_list[7:15], ncol = 3) + 
   plot_annotation(
-    title = "2 Matriz de Interação (Amostra de 6 pares)",
+    title = "Interaction Matrix (Remaining 9 Pairs)",
     theme = theme(plot.title = element_text(size = 14, face = "bold"))
   )
 
-print(painel_amostra)
+print(sample_panel)
 
 
 
-#pdf("Matriz_Interacoes_Kepler.pdf", width = 10, height = 8)
-#print(wrap_plots(lista_graficos[1:4], ncol = 2))
-#print(wrap_plots(lista_graficos[5:8], ncol = 2))
-#print(wrap_plots(lista_graficos[9:12], ncol = 2))
-#print(wrap_plots(lista_graficos[13:15], ncol = 2))
+#pdf("Kepler_Interaction_Matrix.pdf", width = 10, height = 8)
+#print(wrap_plots(plot_list[1:4], ncol = 2))
+#print(wrap_plots(plot_list[5:8], ncol = 2))
+#print(wrap_plots(plot_list[9:12], ncol = 2))
+#print(wrap_plots(plot_list[13:15], ncol = 2))
 #dev.off()
 
 sink()
